@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Special Pages</title>
+    <!-- Load Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base styles */
+        body {
+            font-family: ' cursive', sans-serif; /* Romantic font touch */
+            background: linear-gradient(135deg, #fce4ec 0%, #ffe0f0 100%); /* Soft, romantic background */
+            animation: gradientShift 10s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .page {
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+            backdrop-filter: blur(5px); /* Frosted glass effect */
+        }
+
+        /* Utility classes */
+        .hidden {
+            display: none;
+        }
+
+        /* --- Page 1 Animations --- */
+        .h1-romantic {
+            animation: textPulse 3s infinite ease-in-out;
+            text-shadow: 2px 2px 8px rgba(255, 105, 180, 0.5); /* Pink shadow */
+        }
+
+        @keyframes textPulse {
+            0% { transform: scale(1); color: #DC2626; } /* Initial red */
+            50% { transform: scale(1.05); color: #EC4899; } /* Pinker on pulse */
+            100% { transform: scale(1); color: #DC2626; }
+        }
+
+        .button-romantic {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none; /* Important for links */
+        }
+
+        .button-romantic::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.75s ease-out;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 0;
+        }
+
+        .button-romantic:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .button-romantic:hover {
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.6); /* Pink glow on hover */
+            transform: translateY(-2px);
+        }
+
+        /* --- Page 2: Image --- */
+        .page2-image {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 1.5rem; /* More rounded */
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4); /* Pink shadow */
+            margin: 2rem auto 0; /* Adjusted margin */
+            animation: fadeInImage 1.5s ease-out;
+            border: 4px solid white; /* Frame around the image */
+        }
+
+        @keyframes fadeInImage {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* --- Page 3: Collage layout and animations --- */
+        .collage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 150px);
+            gap: 1rem;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            perspective: 1000px; /* For 3D transforms */
+        }
+
+        .collage-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.75rem; /* More rounded corners */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* Softer, deeper shadow */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            opacity: 0; /* Start hidden for animation */
+            animation: fadeInZoom 1s ease-out forwards; /* Fade in and zoom */
+            animation-delay: var(--delay); /* Staggered animation */
+        }
+
+        .collage-item:hover {
+            transform: scale(1.03) rotateY(5deg);
+            box-shadow: 0 15px 30px rgba(236, 72, 153, 0.3); /* Pinker hover shadow */
+        }
+
+        .collage-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes fadeInZoom {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Making the grid items span different cells */
+        .item-1 { grid-column: 1 / 3; grid-row: 1 / 2; }
+        .item-2 { grid-column: 3 / 4; grid-row: 1 / 3; }
+        .item-3 { grid-column: 1 / 2; grid-row: 2 / 4; }
+        .item-4 { grid-column: 2 / 3; grid-row: 2 / 4; }
+        .item-5 { grid-column: 3 / 4; grid-row: 3 / 4; }
+
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+
+    <!-- Base container for all pages -->
+    <div class="min-h-screen flex items-center justify-center p-6">
+
+        <!-- Page 1: "Can we try again?" -->
+        <div id="page1" class="page text-center p-8 bg-white rounded-lg shadow-xl max-w-lg w-full">
+            <h1 class="text-5xl font-extrabold text-red-500 mb-8 h1-romantic">Can we try again?</h1>
+            
+            <!-- Changed from a button to an anchor tag (link) -->
+            <a href="#page2" id="yesLink" role="button" 
+               class="inline-block px-10 py-4 bg-pink-500 text-white font-bold rounded-full shadow-lg hover:bg-pink-600 button-romantic">
+                Yes!
+            </a>
+        </div>
+
+        <!-- Page 2: Image -->
+        <div id="page2" class="page hidden text-center p-8 bg-white rounded-lg shadow-xl max-w-lg w-full">
+            <h2 class="text-4xl font-bold text-gray-800 mb-6">This is for you, my love...</h2>
+            
+            <!-- Image Placeholder - Replace the src link with your own image URL -->
+            <img src="https://placehold.co/300x300/FBCFE8/EC4899?text=Insert+Your+Image+Link+Here" 
+                 alt="A special image" 
+                 class="page2-image">
+
+            <button id="nextButton" class="mt-8 px-8 py-3 bg-purple-500 text-white font-bold rounded-full shadow-lg hover:bg-purple-600 button-romantic">
+                See Our Memories
+            </button>
+        </div>
+
+        <!-- Page 3: Photo Collage -->
+        <div id="page3" class="page hidden w-full max-w-4xl p-8 bg-white rounded-lg shadow-xl">
+            <h2 class="text-4xl font-bold text-gray-800 text-center mb-8">Our Beautiful Journey</h2>
+            
+            <div class="collage-grid">
+                <!-- Using placehold.co for placeholder images. You can swap these URLs. -->
+                <div class="collage-item item-1" style="--delay: 0s;">
+                    <img src="https://placehold.co/600x300/FBCFE8/333333?text=Our+First+Date" alt="Collage image 1" class="collage-img">
+                </div>
+                <div class="collage-item item-2" style="--delay: 0.2s;">
+                    <img src="https://placehold.co/300x600/BAE6FD/333333?text=Laughter" alt="Collage image 2" class="collage-img">
+                </div>
+                <div class="collage-item item-3" style="--delay: 0.4s;">
+                    <img src="https://placehold.co/300x600/C7D2FE/333333?text=Adventures" alt="Collage image 3" class="collage-img">
+                </div>
+                <div class="collage-item item-4" style="--delay: 0.6s;">
+                    <img src="https://placehold.co/300x600/D1FAE5/333333?text=Sweet+Moments" alt="Collage image 4" class="collage-img">
+                </div>
+                <div class="collage-item item-5" style="--delay: 0.8s;">
+                    <img src="https://placehold.co/300x300/FDE68A/333333?text=Us+Always" alt="Collage image 5" class="collage-img">
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button id="startButton" class="px-8 py-3 bg-gray-400 text-white font-bold rounded-full shadow-lg hover:bg-gray-500 button-romantic">
+                    Start Over (For Next Time!)
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+ <script>
+    // Get all page elements
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const page3 = document.getElementById('page3');
+    const allPages = [page1, page2, page3];
+
+    // Get all button/link elements
+    const yesLink = document.getElementById('yesLink'); // Updated ID
+    const nextButton = document.getElementById('nextButton');
+    const startButton = document.getElementById('startButton');
+
+    // Helper: Show a specific page and hide all others
+    function showPage(pageToShow) {
+        allPages.forEach(page => page?.classList.add('hidden'));
+        pageToShow?.classList.remove('hidden');
+    }
+
+    // --- Event Listeners ---
+
+    // ✅ Redirect to flower.html instead of showing page2
+    if (yesLink) {
+        yesLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = "flower.html"; // Redirects to flower.html
+        });
+    }
+
+    // Keep others (if you still use them later)
+    if (nextButton) {
+        nextButton.addEventListener('click', () => showPage(page3));
+    }
+
+    if (startButton) {
+        startButton.addEventListener('click', () => showPage(page1));
+    }
+</script>
+
+
+</body>
+</html>
